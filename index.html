@@ -41,8 +41,22 @@ textarea.input{padding:10px 12px;min-height:90px;resize:vertical;line-height:1.5
 header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:var(--blue);color:#fff;padding:14px 18px;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
 header.top .title{display:flex;align-items:center;gap:14px}
 header.top .acts{display:flex;gap:10px;flex-wrap:wrap}
-.layout{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
-.map{flex:999 1 560px;min-width:0;position:relative;aspect-ratio:16/11;overflow:hidden;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.teambar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.teambar .team.on{background:var(--orange)}
+.teambar .mission{font-size:13px;color:var(--sub);flex:1 1 200px}
+.layout{display:flex;align-items:flex-start;--mapw:55%}
+.map{container-type:inline-size;flex:0 0 var(--mapw);min-width:260px;position:relative;aspect-ratio:16/11;overflow:hidden;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.divider{flex:0 0 22px;align-self:stretch;display:flex;align-items:center;justify-content:center;cursor:col-resize;touch-action:none;background:transparent;border:0;padding:0}
+.divider span{width:6px;height:72px;background:var(--ink);box-shadow:2px 2px 0 var(--orange)}
+.divider:focus-visible span{background:var(--blue)}
+.layout.chat-only .map,.layout.chat-only .divider{display:none}
+.splitbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+.splitbar button{min-height:36px;padding:2px 9px;font-size:12px;font-weight:700;border:2px solid var(--ink);background:#fff}
+.splitbar button.on{background:var(--ink);color:#fff}
+.map.edu{background-color:#f3e2c7;background-image:repeating-conic-gradient(#f8ecd8 0 25%,#ecd6b4 0 50%)}
+.map.edu .wall{background:#2e6b4f}
+.map.edu .wall i{background:#24553f;border-color:#f4f0e6;box-shadow:inset 0 -4px 0 #1b4030}
+.map.edu .meet{background:#e3f4ea;box-shadow:inset 0 0 0 6px #bfe6cf}
 .wall{position:absolute;left:0;top:0;right:0;height:11%;background:var(--blue-d);border-bottom:4px solid var(--ink);display:flex;align-items:center;gap:4%;padding-left:4%}
 .wall i{width:9%;height:56%;background:#bfe0ff;border:3px solid var(--ink);box-shadow:inset 0 -6px 0 #8cc4ff}
 .meet{position:absolute;left:4%;top:17%;width:42%;height:36%;background:#ffe3cc;border:4px solid var(--ink);box-shadow:inset 0 0 0 6px #ffcfa6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0}
@@ -61,16 +75,26 @@ header.top .acts{display:flex;gap:10px;flex-wrap:wrap}
 .desk svg.char{width:52px;height:70px;margin-bottom:-18px}
 .desk svg.table{width:min(120px,100%);height:auto}
 .nametag{display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border:3px solid var(--ink);padding:4px 8px;max-width:100%}
-.nametag .px{font-size:9px}.nametag span{font-size:12px;font-weight:500;white-space:nowrap}
+.nametag .px{font-size:9px}.nametag small{font-size:10px;color:var(--sub)}.nametag span{font-size:12px;font-weight:500;white-space:nowrap}
 .desk.on .nametag{background:var(--orange)}
 .deco{position:absolute;bottom:3%}
+/* 지도 폭에 맞춰 책상·캐릭터 크기를 줄여요 */
+.desk svg.char{width:clamp(26px,7cqw,52px);height:auto;margin-bottom:clamp(-18px,-2.2cqw,-8px)}
+.desk svg.table{width:clamp(50px,15cqw,120px)}
+.bubble{font-size:clamp(9px,1.6cqw,12px);padding:2px clamp(4px,1cqw,8px)}
+.nametag span{font-size:clamp(9px,1.6cqw,12px)}
+@container (max-width:620px){ .nametag small,.nametag .role{display:none} .nametag{padding:2px 5px} }
+@container (max-width:420px){ .board .task b{display:none} }
 
 /* 채팅 */
-.chat{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;height:min(82vh,860px)}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px;border-bottom:4px solid var(--ink);background:var(--cream)}
+.chat{flex:1 1 0;min-width:0;display:flex;flex-direction:column;height:max(560px,calc(100vh - 250px))}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:4px solid var(--ink);background:var(--cream)}
 .tabs button{min-height:40px;padding:6px 12px;font-size:14px;font-weight:700;border:3px solid var(--ink);background:#fff}
 .tabs button.on{background:var(--blue);color:#fff}
-.roomhead{padding:12px 16px;border-bottom:2px dashed #b9cbe6;display:flex;flex-direction:column;gap:8px}
+.roomhead{padding:10px 16px;border-bottom:2px dashed #b9cbe6;display:flex;flex-direction:column;gap:6px}
+#modeBox{flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:8px!important}
+#modeHint{flex:1 1 220px;line-height:1.4}
+.steps{flex-basis:100%}
 .roomhead .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .modes{display:flex;gap:6px;flex-wrap:wrap}
 .modes button{min-height:38px;padding:5px 12px;font-size:13px;font-weight:700;border:3px solid var(--ink);background:#fff}
@@ -87,7 +111,10 @@ header.top .acts{display:flex;gap:10px;flex-wrap:wrap}
 .who{font-size:12px;font-weight:700;color:var(--sub)}
 .text{font-size:14px;line-height:1.6;padding:10px 12px;border:3px solid var(--ink);background:#fff;overflow-wrap:anywhere}
 .msg.me .text{background:var(--blue);color:#fff}
-.text .tbl{white-space:pre;overflow-x:auto;font-family:ui-monospace,monospace;font-size:12px;background:#f4f7fc;padding:6px;margin:4px 0}
+.text .tbl{overflow-x:auto;margin:6px 0}
+.text table{border-collapse:collapse;font-size:13px;min-width:100%}
+.text th,.text td{border:2px solid var(--ink);padding:5px 8px;text-align:left;vertical-align:top}
+.text th{background:#eaf2fe;white-space:nowrap}
 .text h4{margin:6px 0 2px;font-size:14px}
 .sys{align-self:center;max-width:92%;font-size:12.5px;line-height:1.6;color:var(--sub);background:#f4f7fc;border:2px dashed #b9cbe6;padding:8px 12px;text-align:center}
 .sys strong{color:var(--ink)}
@@ -105,13 +132,26 @@ header.top .acts{display:flex;gap:10px;flex-wrap:wrap}
 .check input{width:20px;height:20px;accent-color:var(--blue)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;font-size:14px;font-weight:700;z-index:20}
 
+@media (max-width:900px){
+  .layout{flex-direction:column;gap:16px}
+  .map{flex:none;width:100%;min-width:0}
+  .divider{display:none}
+  .chat{width:100%;flex:none;height:78vh}
+}
 @media (max-width:700px){
   #office{padding:12px;gap:14px}
-  .nametag span{font-size:10px}.bubble{font-size:10px;padding:2px 5px}
-  .desk svg.char{width:34px;height:46px;margin-bottom:-12px}
+  .wide-only{display:none}
+  .map{aspect-ratio:1/1}
+  .desks{top:50%}
+  .meet{height:32%}
+  .tabs{flex-wrap:nowrap;overflow-x:auto}
+  .tabs button{flex:none}
+  #modeHint{display:none}
+  .chat{height:85vh}
+  .teambar .mission{display:none}
   .board{padding:6px;gap:4px}.task{font-size:11px;padding:4px 6px;min-height:28px}
   .meet span.big{font-size:12px!important}
-  .chat{height:75vh}
+
 }
 </style>
 </head>
@@ -167,18 +207,32 @@ header.top .acts{display:flex;gap:10px;flex-wrap:wrap}
     </div>
   </header>
 
-  <div class="layout">
-    <section class="map checker" aria-label="사무실 지도">
+  <nav class="teambar" aria-label="팀 전환">
+    <button class="btn team" data-team="office">원더스피크 사무실</button>
+    <button class="btn team" data-team="edu">원더스피크 교육팀</button>
+    <span class="mission" id="teamMission"></span>
+    <div class="splitbar" role="group" aria-label="화면 비율">
+      <span>화면</span>
+      <button data-split="70" class="wide-only">지도 크게</button>
+      <button data-split="55">기본</button>
+      <button data-split="35" class="wide-only">채팅 크게</button>
+      <button data-split="0">채팅만</button>
+    </div>
+    <button class="btn dark" id="allHandsBtn">전체 회의실</button>
+  </nav>
+
+  <div class="layout" id="layout">
+    <section class="map checker" id="map" aria-label="사무실 지도">
       <div class="wall"><i></i><i></i><i></i><i></i></div>
       <button class="meet" id="meetBtn" aria-label="회의실 열기">
-        <span class="tag px">MEETING</span>
+        <span class="tag px" id="meetTag">MEETING</span>
         <svg width="62%" viewBox="0 0 40 14" shape-rendering="crispEdges" aria-hidden="true">
           <rect x="2" width="5" height="3" fill="#0c70f2"/><rect x="12" width="5" height="3" fill="#0c70f2"/><rect x="23" width="5" height="3" fill="#0c70f2"/><rect x="33" width="5" height="3" fill="#0c70f2"/>
           <rect y="4" width="40" height="6" fill="#d99a62"/><rect y="9" width="40" height="1" fill="#a86a3c"/>
           <rect x="6" y="5" width="4" height="3" fill="#fff"/><rect x="18" y="5" width="3" height="3" fill="#fff"/><rect x="29" y="5" width="4" height="3" fill="#fff"/>
           <rect x="2" y="11" width="5" height="3" fill="#0c70f2"/><rect x="12" y="11" width="5" height="3" fill="#0c70f2"/><rect x="23" y="11" width="5" height="3" fill="#0c70f2"/><rect x="33" y="11" width="5" height="3" fill="#0c70f2"/>
         </svg>
-        <span class="big" style="font-size:15px;font-weight:700">회의실 · 전원</span>
+        <span class="big" id="meetText" style="font-size:15px;font-weight:700">팀 회의실</span>
       </button>
       <div class="board" aria-label="업무 보드">
         <span class="px" style="font-size:10px;color:var(--blue)">TASK BOARD</span>
@@ -189,6 +243,8 @@ header.top .acts{display:flex;gap:10px;flex-wrap:wrap}
       <svg class="deco" style="left:1.5%;width:5%" viewBox="0 0 8 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" width="2" height="2" fill="#3fa66b"/><rect y="2" width="4" height="3" fill="#3fa66b"/><rect x="4" y="1" width="3" height="4" fill="#2e8a56"/><rect x="3" y="5" width="2" height="2" fill="#2e8a56"/><rect x="1" y="7" width="6" height="5" fill="#ffae6a"/></svg>
       <svg class="deco" style="right:2%;width:4%" viewBox="0 0 8 12" shape-rendering="crispEdges" aria-hidden="true"><rect width="8" height="12" fill="#1a2340"/><rect x="1" y="1" width="6" height="3" fill="#ffae6a"/><rect x="3" y="6" width="2" height="3" fill="#fff"/></svg>
     </section>
+
+    <div class="divider" id="divider" role="separator" aria-orientation="vertical" aria-label="지도와 채팅 비율 조절 (좌우 화살표)" tabindex="0" aria-valuemin="20" aria-valuemax="80"><span></span></div>
 
     <aside class="chat box" aria-label="대화">
       <div class="tabs" id="tabs"></div>
@@ -213,7 +269,7 @@ header.top .acts{display:flex;gap:10px;flex-wrap:wrap}
       <div class="typing hidden" id="typing">직원들이 메시지를 읽고 있어요…</div>
       <form class="composer" id="composer">
         <label for="msgInput" class="sr">메시지</label>
-        <textarea id="msgInput" rows="1" placeholder="@이름 으로 직원을 불러 보세요 (Ctrl+Enter 전송)"></textarea>
+        <textarea id="msgInput" rows="1" placeholder="@전략, @반대자 처럼 이름으로 부를 수 있어요 (Ctrl+Enter 전송)"></textarea>
         <button class="btn blue px" type="submit" style="font-size:11px">SEND</button>
       </form>
     </aside>
@@ -226,6 +282,12 @@ header.top .acts{display:flex;gap:10px;flex-wrap:wrap}
     <h2 id="taskH">업무 맡기기</h2>
     <div class="field"><label for="taskTitle">업무 이름</label><input id="taskTitle" class="input" required placeholder="예: 1월 인스타 캐러셀 기획"></div>
     <div class="field"><label for="taskBody">자세한 내용</label><textarea id="taskBody" class="input" placeholder="대상, 분량, 마감 등"></textarea></div>
+    <fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:6px">
+      <legend style="font-size:14px;font-weight:700;padding:0 0 6px">맡길 팀</legend>
+      <label class="check"><input type="radio" name="taskTeam" value="office"> 원더스피크 사무실 (운영·콘텐츠·마케팅)</label>
+      <label class="check"><input type="radio" name="taskTeam" value="edu"> 원더스피크 교육팀 (프로그램 조사·개발·시뮬레이션)</label>
+      <label class="check"><input type="radio" name="taskTeam" value="all"> 두 팀 모두</label>
+    </fieldset>
     <label class="check"><input type="checkbox" id="taskSteps" checked> 단계별 회의로 진행하기</label>
     <div class="acts"><button type="button" class="btn" data-close>취소</button><button class="btn orange" type="submit">맡기기</button></div>
   </form>
@@ -275,8 +337,8 @@ const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
 const POLL_MS = 5000;
 
 let TOKEN = localStorage.getItem('office_key') || sessionStorage.getItem('office_key') || '';
-let AGENTS = [], DESK = [];
-const S = { rooms: {}, statusNum: 0, status: {}, tasks: [], current: null, issue: null, comments: [], etag: {}, waitingSince: 0, lastCount: 0 };
+let AGENTS = [], DESK = [], TEAMS = [];
+const S = { team: localStorage.getItem('office_team') || '', rooms: {}, statusNum: 0, status: {}, tasks: [], current: null, issue: null, comments: [], etag: {}, waitingSince: 0, lastCount: 0 };
 
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -409,10 +471,14 @@ async function enter() {
   if (!file) { $('#headcount').textContent = 'agents.json 파일을 찾지 못했어요'; return; }
   const cfg = JSON.parse(b64utf8(file.content));
   AGENTS = cfg.agents || []; DESK = AGENTS.filter((a) => a.desk);
+  TEAMS = cfg.teams && cfg.teams.length ? cfg.teams : [{ id: 'office', name: '원더스피크 사무실', short: '사무실', mission: '' }];
+  DESK.forEach((a) => { if (!a.team) a.team = TEAMS[0].id; });
+  if (!TEAMS.some((t) => t.id === S.team)) S.team = TEAMS[0].id;
+  document.querySelectorAll('.teambar .team').forEach((b) => b.classList.toggle('hidden', !TEAMS.some((t) => t.id === b.dataset.team)));
   await setup();
-  renderDesks(); renderTabs();
+  applyTeam();
   await Promise.all([loadStatus(), loadTasks()]);
-  await openRoom(S.rooms.meeting);
+  await openRoom(S.rooms['team-' + S.team]);
   clearInterval(window.__poll);
   let tick = 0;
   window.__poll = setInterval(async () => {
@@ -428,14 +494,21 @@ async function enter() {
 // ===== 처음 한 번: 라벨과 대화방 만들기 =====
 async function setup() {
   const want = [['room:meeting', '0c70f2'], ['mode:steps', 'ffae6a'], ['업무', '1a2340'], ['office:status', 'c9d3e6'], ['진행 중', 'ffcfa6'], ['검토 대기', '8fe0b8'],
+    ...TEAMS.flatMap((t) => [[`room:team-${t.id}`, '2e6b4f'], [`team:${t.id}`, 'ddd6ff']]),
     ...DESK.map((a) => [`room:${a.id}`, 'bfe0ff'])];
   const have = new Set(((await gh('GET', '/labels?per_page=100')) || []).map((l) => l.name));
   for (const [name, color] of want) if (!have.has(name)) await gh('POST', '/labels', { name, color });
 
   const find = async (label) => ((await gh('GET', `/issues?labels=${encodeURIComponent(label)}&state=open&per_page=1`)) || [])[0];
   let meet = await find('room:meeting');
-  if (!meet) meet = await gh('POST', '/issues', { title: '회의실', body: '', labels: ['room:meeting'] });
+  if (!meet) meet = await gh('POST', '/issues', { title: '전체 회의실', body: '', labels: ['room:meeting'] });
+  else if (meet.title === '회의실') gh('PATCH', `/issues/${meet.number}`, { title: '전체 회의실' }).catch(() => {});
   S.rooms.meeting = meet.number;
+  for (const t of TEAMS) {
+    let r = await find(`room:team-${t.id}`);
+    if (!r) r = await gh('POST', '/issues', { title: `${t.name} 회의실`, body: '', labels: [`room:team-${t.id}`] });
+    S.rooms['team-' + t.id] = r.number;
+  }
   for (const a of DESK) {
     let r = await find(`room:${a.id}`);
     if (!r) r = await gh('POST', '/issues', { title: `${a.name}와 1:1`, body: '', labels: [`room:${a.id}`] });
@@ -477,29 +550,59 @@ const tableSvg = (screen) => `<svg class="table" viewBox="0 0 24 12" shape-rende
   <rect y="5" width="24" height="2" fill="#d99a62"/><rect y="6" width="24" height="1" fill="#a86a3c"/>
   <rect x="1" y="7" width="2" height="5" fill="#a86a3c"/><rect x="21" y="7" width="2" height="5" fill="#a86a3c"/></svg>`;
 
+const teamDesk = () => DESK.filter((a) => a.team === S.team);
+const teamInfo = (id = S.team) => TEAMS.find((t) => t.id === id) || TEAMS[0];
+const PROVIDER = { anthropic: 'Claude', openai: 'GPT', xai: '그록' };
+
+function applyTeam() {
+  const t = teamInfo();
+  document.querySelectorAll('.teambar .team').forEach((b) => { const on = b.dataset.team === S.team; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  $('#teamMission').textContent = t.mission ? `담당: ${t.mission}` : '';
+  $('#map').classList.toggle('edu', S.team === 'edu');
+  $('#map').setAttribute('aria-label', `${t.name} 지도`);
+  $('#meetTag').textContent = S.team === 'edu' ? 'CLASSROOM' : 'MEETING';
+  $('#meetText').textContent = `${t.short || t.name} 회의실`;
+  $('#meetBtn').setAttribute('aria-label', `${t.name} 회의실 열기`);
+  const names = teamDesk().map((a) => '@' + a.name);
+  $('#msgInput').placeholder = `${names.slice(0, 2).join(', ')} 처럼 이름으로 부를 수 있어요 (Ctrl+Enter 전송)`;
+  renderDesks(); renderTabs();
+}
+document.querySelectorAll('.teambar .team').forEach((b) => (b.onclick = async () => {
+  S.team = b.dataset.team; localStorage.setItem('office_team', S.team);
+  applyTeam(); await loadTasks(); await openRoom(S.rooms['team-' + S.team]);
+}));
+$('#allHandsBtn').onclick = () => openRoom(S.rooms.meeting);
+
 function renderDesks() {
-  const html = DESK.map((a) => {
+  if (!TEAMS.length) return;
+  const html = teamDesk().map((a) => {
     const st = stateOf(a.id);
     const on = S.current === S.rooms[a.id] ? ' on' : '';
     return `<button class="desk${on}" data-room="${a.id}" aria-label="${esc(a.name)}와 1:1 대화 열기">
       <span class="bubble ${st.cls}">${st.label}</span>${charSvg(a)}${tableSvg(st.cls === 'working' ? '#ffae6a' : '#0c70f2')}
-      <span class="nametag"><span class="px">${esc(a.name).toUpperCase()}</span><span>${esc(a.role)}</span></span></button>`;
+      <span class="nametag"><span>${esc(a.name)} <small>· ${esc(PROVIDER[a.provider] || '')}</small></span><span class="role" style="font-size:11px">${esc(a.role)}</span></span></button>`;
   }).join('') + `<button class="desk" id="emptyDesk" aria-label="새 직원 초대 안내 열기">
-      <span class="bubble">빈 자리</span><span class="px" style="font-size:24px;height:52px;display:flex;align-items:center;color:var(--blue)">+</span>${tableSvg('#4a5672')}
-      <span class="nametag"><span class="px">EMPTY</span><span>직원 초대</span></span></button>`;
+      <span class="bubble">빈 자리</span><span class="px" style="font-size:20px;height:calc(clamp(26px,7cqw,52px)*1.333 + clamp(-18px,-2.2cqw,-8px));display:flex;align-items:center;color:var(--blue)">+</span>${tableSvg('#4a5672')}
+      <span class="nametag"><span>직원 초대</span></span></button>`;
   $('#desks').innerHTML = html;
   $('#desks').querySelectorAll('[data-room]').forEach((b) => (b.onclick = () => openRoom(S.rooms[b.dataset.room])));
   $('#emptyDesk').onclick = () => openModal('#inviteModal');
   const working = DESK.filter((a) => stateOf(a.id).cls === 'working').length;
-  $('#headcount').textContent = `원더스피크 AI 사무실 · 출근 ${DESK.length}명${working ? ` · 작업 중 ${working}명` : ''}`;
-  $('#meetBtn').classList.toggle('on', S.current === S.rooms.meeting);
+  $('#headcount').textContent = TEAMS.map((t) => `${t.short || t.name} ${DESK.filter((a) => a.team === t.id).length}명`).join(' · ') + (working ? ` · 작업 중 ${working}명` : '');
+  $('#meetBtn').classList.toggle('on', S.current === S.rooms['team-' + S.team]);
+  $('#allHandsBtn').classList.toggle('orange', S.current === S.rooms.meeting);
+  $('#allHandsBtn').classList.toggle('dark', S.current !== S.rooms.meeting);
 }
 
 // ===== 업무 보드 =====
 async function loadTasks() {
   const open = (await gh('GET', `/issues?labels=${encodeURIComponent('업무')}&state=open&per_page=20`, null, 'tasks')) || [];
   const closed = (await gh('GET', `/issues?labels=${encodeURIComponent('업무')}&state=closed&per_page=3&sort=updated`, null, 'tasksDone')) || [];
-  S.tasks = [...open, ...closed];
+  const mine = (t) => {
+    const tl = t.labels.map((l) => l.name).find((n) => n.startsWith('team:'));
+    return tl ? tl === 'team:' + S.team : true; // 팀이 없는 업무(두 팀 모두)는 양쪽에 보여요
+  };
+  S.tasks = [...open.filter(mine), ...closed.filter(mine)];
   const box = $('#taskList');
   if (!S.tasks.length) { box.innerHTML = '<span class="muted" style="font-size:12px">아직 맡긴 업무가 없어요. "업무 맡기기"를 눌러 보세요.</span>'; renderTabs(); return; }
   box.innerHTML = S.tasks.map((t) => {
@@ -513,7 +616,8 @@ async function loadTasks() {
 
 // ===== 대화방 =====
 function renderTabs() {
-  const tabs = [['회의실', S.rooms.meeting], ...DESK.map((a) => [a.name, S.rooms[a.id]])];
+  const t = teamInfo();
+  const tabs = [['전체 회의', S.rooms.meeting], [`${t.short || t.name} 회의`, S.rooms['team-' + S.team]], ...teamDesk().map((a) => [a.name, S.rooms[a.id]])];
   const cur = S.tasks.find((t) => t.number === S.current);
   if (cur) tabs.push([`업무: ${cur.title.slice(0, 10)}`, cur.number]);
   $('#tabs').innerHTML = tabs.map(([l, n]) => `<button class="${n === S.current ? 'on' : ''}" data-num="${n}">${esc(l)}</button>`).join('');
@@ -555,6 +659,8 @@ async function refreshRoom(force) {
 function roomKind() {
   const ls = (S.issue?.labels || []).map((l) => l.name);
   if (ls.includes('room:meeting')) return 'meeting';
+  const tm = ls.find((l) => l.startsWith('room:team-'));
+  if (tm) return 'team:' + tm.slice(10);
   if (ls.includes('업무')) return 'task';
   const dm = ls.find((l) => l.startsWith('room:'));
   return dm ? 'dm:' + dm.slice(5) : 'other';
@@ -564,11 +670,16 @@ function renderHead() {
   const kind = roomKind();
   const ls = (S.issue?.labels || []).map((l) => l.name);
   const steps = ls.includes('mode:steps');
-  if (kind === 'meeting') { $('#roomTitle').textContent = '회의실 · 전원'; $('#roomSub').textContent = '제시 · ' + DESK.map((a) => a.name).join(' · '); }
-  else if (kind === 'task') { $('#roomTitle').textContent = '업무 · ' + S.issue.title; $('#roomSub').textContent = S.issue.state === 'closed' ? '완료된 업무' : '전원 참여'; }
+  if (kind === 'meeting') { $('#roomTitle').textContent = '전체 회의실 · 두 팀 모두'; $('#roomSub').textContent = '이름 없이 보내면 각 팀 대표가 답해요. @전원 은 8명 모두, @이름 은 그 직원만.'; }
+  else if (kind.startsWith('team:')) { const t = teamInfo(kind.slice(5)); $('#roomTitle').textContent = `${t.name} 회의실`; $('#roomSub').textContent = '제시 · ' + DESK.filter((a) => a.team === t.id).map((a) => a.name).join(' · '); }
+  else if (kind === 'task') {
+    const tl = ls.find((l) => l.startsWith('team:'));
+    $('#roomTitle').textContent = '업무 · ' + S.issue.title;
+    $('#roomSub').textContent = S.issue.state === 'closed' ? '완료된 업무' : tl ? `${teamInfo(tl.slice(5)).name} 담당` : '두 팀 모두 참여';
+  }
   else if (kind.startsWith('dm:')) { const a = AGENTS.find((x) => x.id === kind.slice(3)); $('#roomTitle').textContent = `${a?.name || ''}와 1:1`; $('#roomSub').textContent = `${a?.role || ''} · ${stateOf(a?.id).label}`; }
   $('#closeTaskBtn').classList.toggle('hidden', !(kind === 'task' && S.issue.state === 'open'));
-  const group = kind === 'meeting' || kind === 'task';
+  const group = kind === 'meeting' || kind === 'task' || kind.startsWith('team:');
   $('#modeBox').classList.toggle('hidden', !group);
   if (!group) return;
   $('#modeBox').querySelectorAll('[data-mode]').forEach((b) => {
@@ -577,7 +688,7 @@ function renderHead() {
   });
   $('#modeHint').textContent = steps
     ? '이름 없이 보내면 단계별 회의가 열려요: 각자 초안 → 서로 비판 → 고쳐 쓰기 → 심판 평가 → 최종 선택. @이름 으로 부르면 그 직원만 답해요.'
-    : '부른 직원이 바로 답하고, 서로 이어서 이야기해요. 이름 없이 보내면 전원이 차례로 답해요.';
+    : kind === 'meeting' ? '부른 직원이 바로 답하고, 서로 이어서 이야기해요. 이름 없이 보내면 각 팀 대표가 먼저 답해요.' : '부른 직원이 바로 답하고, 서로 이어서 이야기해요. 이름 없이 보내면 팀원 전원이 차례로 답해요.';
   const stage = currentStage();
   $('#steps').classList.toggle('hidden', !steps);
   $('#steps').innerHTML = ['각자 초안', '서로 비판', '고쳐 쓰기', '심판 평가', '최종 선택'].map((t, i) => {
@@ -617,7 +728,12 @@ function speaker(body) {
 function md(text) {
   const lines = esc(text).split('\n');
   let out = '', tbl = [];
-  const flush = () => { if (tbl.length) { out += `<div class="tbl">${tbl.join('\n')}</div>`; tbl = []; } };
+  const flush = () => {
+    if (!tbl.length) return;
+    const rows = tbl.filter((r) => !/^\s*\|?\s*:?-{2,}/.test(r)).map((r) => r.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim().replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')));
+    out += `<div class="tbl"><table>${rows.map((r, i) => `<tr>${r.map((c) => (i === 0 ? `<th>${c}</th>` : `<td>${c}</td>`)).join('')}</tr>`).join('')}</table></div>`;
+    tbl = [];
+  };
   for (const raw of lines) {
     if (/^\s*\|/.test(raw)) { tbl.push(raw); continue; }
     flush();
@@ -665,10 +781,12 @@ function autosize() { const t = $('#msgInput'); t.style.height = 'auto'; t.style
 $('#msgInput').addEventListener('input', autosize);
 
 // ===== 업무 =====
-$('#newTaskBtn').onclick = () => openModal('#taskModal');
+$('#newTaskBtn').onclick = () => { const r = document.querySelector(`input[name=taskTeam][value="${S.team}"]`); if (r) r.checked = true; openModal('#taskModal'); };
 $('#taskForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const labels = ['업무', '진행 중']; if ($('#taskSteps').checked) labels.push('mode:steps');
+  const team = document.querySelector('input[name=taskTeam]:checked')?.value || S.team;
+  if (team !== 'all') labels.push('team:' + team);
   try {
     const issue = await gh('POST', '/issues', { title: $('#taskTitle').value.trim(), body: $('#taskBody').value.trim(), labels });
     closeModals(); $('#taskForm').reset(); $('#taskSteps').checked = true;
@@ -685,7 +803,31 @@ $('#closeTaskBtn').onclick = async () => {
 
 // ===== 모달 =====
 $('#inviteBtn').onclick = () => openModal('#inviteModal');
-$('#meetBtn').onclick = () => openRoom(S.rooms.meeting);
+$('#meetBtn').onclick = () => openRoom(S.rooms['team-' + S.team]);
+
+// ===== 화면 비율 (지도 : 채팅) =====
+function applySplit(pct, save = true) {
+  pct = Math.round(pct);
+  const lay = $('#layout');
+  lay.classList.toggle('chat-only', pct === 0);
+  if (pct > 0) { pct = Math.min(80, Math.max(20, pct)); lay.style.setProperty('--mapw', pct + '%'); $('#divider').setAttribute('aria-valuenow', pct); }
+  document.querySelectorAll('.splitbar [data-split]').forEach((b) => b.classList.toggle('on', +b.dataset.split === pct));
+  if (save) localStorage.setItem('office_split', pct);
+}
+applySplit(+(localStorage.getItem('office_split') ?? 55), false);
+document.querySelectorAll('.splitbar [data-split]').forEach((b) => (b.onclick = () => applySplit(+b.dataset.split)));
+(() => {
+  const d = $('#divider'); let drag = false;
+  const move = (x) => { const r = $('#layout').getBoundingClientRect(); applySplit(((x - r.left) / r.width) * 100); };
+  d.addEventListener('pointerdown', (e) => { drag = true; d.setPointerCapture(e.pointerId); e.preventDefault(); });
+  d.addEventListener('pointermove', (e) => { if (drag) move(e.clientX); });
+  d.addEventListener('pointerup', () => { drag = false; });
+  d.addEventListener('keydown', (e) => {
+    const cur = +(d.getAttribute('aria-valuenow') || 55);
+    if (e.key === 'ArrowLeft') { applySplit(cur - 5); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { applySplit(cur + 5); e.preventDefault(); }
+  });
+})();
 $('#secretsLink').href = `https://github.com/${OWNER}/${REPO}/settings/secrets/actions`;
 $('#agentsLink').href = `https://github.com/${OWNER}/${REPO}/edit/main/agents.json`;
 function openModal(sel) { $(sel).classList.remove('hidden'); $(sel).querySelector('input,button,a')?.focus(); }
