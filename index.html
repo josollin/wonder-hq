@@ -131,8 +131,8 @@ header.top .acts{display:flex;gap:10px;flex-wrap:wrap}
     </div>
     <form id="loginForm">
       <h1>원더스피크 AI 사무실</h1>
-      <p class="muted" id="loginMsg">비밀번호를 입력하면 사무실에 들어갈 수 있어요.</p>
-      <div class="field" id="pwField">
+      <p class="muted" id="loginMsg">입장 방식을 확인하는 중…</p>
+      <div class="field hidden" id="pwField">
         <label for="pw">비밀번호</label>
         <input id="pw" class="input" type="password" autocomplete="current-password" placeholder="비밀번호">
       </div>
@@ -144,7 +144,7 @@ header.top .acts{display:flex;gap:10px;flex-wrap:wrap}
       <div class="err" id="loginErr" role="alert"></div>
       <button class="btn orange" type="submit" id="loginBtn" style="min-height:52px;font-size:16px;font-weight:900">출근하기</button>
       <p class="muted" style="font-size:12px">공용 컴퓨터에서는 "기억하기"를 끄고 쓰세요.</p>
-      <button type="button" id="switchLogin" style="background:none;border:0;padding:6px 0;font-size:13px;color:var(--blue);text-decoration:underline;align-self:flex-start;min-height:44px">접속 키로 들어가기</button>
+      <button type="button" id="switchLogin" class="hidden" style="background:none;border:0;padding:6px 0;font-size:13px;color:var(--blue);text-decoration:underline;align-self:flex-start;min-height:44px">접속 키로 들어가기</button>
     </form>
   </main>
 </div>
